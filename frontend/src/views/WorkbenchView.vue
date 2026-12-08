@@ -15,6 +15,11 @@
       </div>
     </header>
 
+    <RouterLink v-if="meta.key === 'signage'" class="slip-entry" to="/signage-install" data-testid="signage-slip-entry">
+      <span>导视安装联：按版本 + 分区发联，班组凭联现场回传安装凭据，终版凭联核验北入口 / 西入口开放。</span>
+      <strong>进入导视安装联 →</strong>
+    </RouterLink>
+
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
         <span class="stat-label">{{ item.label }}</span>
@@ -233,3 +238,28 @@ async function fetchCrossData(endpoint: string) {
   }
 }
 </script>
+
+<style scoped>
+.slip-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #eef4ff;
+  border: 1px solid #c6d8fb;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 0 0 14px;
+  color: #1d4ed8;
+  text-decoration: none;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.slip-entry:hover {
+  background: #e3edff;
+}
+.slip-entry strong {
+  white-space: nowrap;
+}
+</style>

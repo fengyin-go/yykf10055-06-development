@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from app.signage_scenario import build_signage_seed
+
 SEED_ROWS: dict[str, list[dict[str, Any]]] = {
     "expo": [{'id': 1,
   'status': '草稿',
@@ -725,3 +727,6 @@ SEED_ROWS: dict[str, list[dict[str, Any]]] = {
   '生效版本': '布展日报样例3',
   '备注说明': '布展日报样例3'}]
 }
+
+# 导视安装联（S11）：两版导视交接的完整场景种子，键即 store 中的集合名。
+SEED_ROWS.update(build_signage_seed())

@@ -22,6 +22,7 @@ from app.services.inspect import InspectService
 from app.services.handover import HandoverService
 from app.services.final import FinalService
 from app.services.report import ReportService
+from app.services.signage_install import signage_install_service
 
 SERVICES: dict[str, BaseModuleService] = {
     "expo": ExpoService(),
@@ -33,6 +34,12 @@ SERVICES: dict[str, BaseModuleService] = {
     "electric": ElectricService(),
     "network": NetworkService(),
     "signage": SignageService(),
+    # 导视安装联（S11）：同一领域服务暴露多个模块 key 别名，兼容通用资源路由。
+    "signage-slip": signage_install_service,
+    "signage_slip": signage_install_service,
+    "signage-install": signage_install_service,
+    "signage_install": signage_install_service,
+    "signage-slips": signage_install_service,
     "security": SecurityService(),
     "clean": CleanService(),
     "movein": MoveinService(),
